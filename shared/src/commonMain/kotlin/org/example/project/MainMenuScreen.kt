@@ -21,6 +21,12 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.VerticalScrollbar
+import androidx.compose.foundation.rememberScrollbarAdapter
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.DpOffset
@@ -94,7 +100,7 @@ fun MainMenuScreen(
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(top = 16.dp, start = 16.dp, end = 16.dp)
+                    .padding(top = 16.dp, start = 16.dp, end = 24.dp)
             ) {
                 // Logo + subtitle (centered)
                 Column(
@@ -124,17 +130,37 @@ fun MainMenuScreen(
                 ) {
                     // ── Info button + dropdown ──
                     Box {
-                        MukoIconButton(
-                            drawableRes = Res.drawable.info,
-                            contentDescription = "Info",
-                            onClick = {
-                                showInfoDropdown = !showInfoDropdown
-                                showSettingDropdown = false
+                        TooltipBox(
+                            positionProvider = TooltipDefaults.rememberPlainTooltipPositionProvider(),
+                            tooltip = {
+                                val isDark = MukoTheme.colors.isDark
+                                PlainTooltip(
+                                    containerColor = if (isDark) MidGray else MukoTheme.colors.cardBackground,
+                                    contentColor = if (isDark) Color.White else MukoTheme.colors.primary,
+                                    modifier = if (isDark) Modifier.border(1.dp, DarkGray, RoundedCornerShape(4.dp)) else Modifier
+                                ) {
+                                    Text(
+                                        text = "Info",
+                                        fontSize = 12.sp,
+                                        fontFamily = gloriaHallelujahFont(),
+                                        modifier = Modifier.padding(4.dp)
+                                    )
+                                }
                             },
-                            size = 44,
-                            iconSize = 22,
-                            withBorder = true
-                        )
+                            state = rememberTooltipState()
+                        ) {
+                            MukoIconButton(
+                                drawableRes = Res.drawable.info,
+                                contentDescription = "Info",
+                                onClick = {
+                                    showInfoDropdown = !showInfoDropdown
+                                    showSettingDropdown = false
+                                },
+                                size = 44,
+                                iconSize = 22,
+                                withBorder = true
+                            )
+                        }
                         DropdownMenu(
                             expanded = showInfoDropdown,
                             onDismissRequest = { showInfoDropdown = false },
@@ -178,17 +204,37 @@ fun MainMenuScreen(
 
                     // ── Setting button + dropdown ──
                     Box {
-                        MukoIconButton(
-                            drawableRes = Res.drawable.setting,
-                            contentDescription = "Settings",
-                            onClick = {
-                                showSettingDropdown = !showSettingDropdown
-                                showInfoDropdown = false
+                        TooltipBox(
+                            positionProvider = TooltipDefaults.rememberPlainTooltipPositionProvider(),
+                            tooltip = {
+                                val isDark = MukoTheme.colors.isDark
+                                PlainTooltip(
+                                    containerColor = if (isDark) MidGray else MukoTheme.colors.cardBackground,
+                                    contentColor = if (isDark) Color.White else MukoTheme.colors.primary,
+                                    modifier = if (isDark) Modifier.border(1.dp, DarkGray, RoundedCornerShape(4.dp)) else Modifier
+                                ) {
+                                    Text(
+                                        text = "Settings",
+                                        fontSize = 12.sp,
+                                        fontFamily = gloriaHallelujahFont(),
+                                        modifier = Modifier.padding(4.dp)
+                                    )
+                                }
                             },
-                            size = 44,
-                            iconSize = 22,
-                            withBorder = true
-                        )
+                            state = rememberTooltipState()
+                        ) {
+                            MukoIconButton(
+                                drawableRes = Res.drawable.setting,
+                                contentDescription = "Settings",
+                                onClick = {
+                                    showSettingDropdown = !showSettingDropdown
+                                    showInfoDropdown = false
+                                },
+                                size = 44,
+                                iconSize = 22,
+                                withBorder = true
+                            )
+                        }
                         DropdownMenu(
                             expanded = showSettingDropdown,
                             onDismissRequest = { showSettingDropdown = false },
@@ -298,17 +344,21 @@ fun MainMenuScreen(
             // ── Credit link ──
             val creditInteraction = remember { MutableInteractionSource() }
             val creditHovered by creditInteraction.collectIsHoveredAsState()
+            val creditScale by animateFloatAsState(
+                targetValue = if (creditHovered) 1.2f else 1.0f,
+                animationSpec = spring(dampingRatio = Spring.DampingRatioNoBouncy)
+            )
             Text(
                 text = "• ${Strings.get("credit", lang)} •",
                 fontFamily = gloriaHallelujahFont(),
                 fontSize = 20.sp,
                 fontWeight = FontWeight.Bold,
-                color = if (creditHovered) {
-                    (if (MukoTheme.colors.isDark) androidx.compose.ui.graphics.Color.White else MukoTheme.colors.primary).copy(alpha = 0.7f)
-                } else {
-                    if (MukoTheme.colors.isDark) androidx.compose.ui.graphics.Color.White else MukoTheme.colors.primary
-                },
+                color = if (MukoTheme.colors.isDark) androidx.compose.ui.graphics.Color.White else MukoTheme.colors.primary,
                 modifier = Modifier
+                    .graphicsLayer {
+                        scaleX = creditScale
+                        scaleY = creditScale
+                    }
                     .clickable(
                         interactionSource = creditInteraction,
                         indication = null,
@@ -388,26 +438,38 @@ fun NotesScreen(
                 color = LightGray
             )
 
-            // ── Text area (fills remaining space) ──
-            OutlinedTextField(
-                value = noteText,
-                onValueChange = { noteText = it },
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(horizontal = 8.dp, vertical = 4.dp),
-                textStyle = androidx.compose.ui.text.TextStyle(
-                    fontFamily = gloriaHallelujahFont(),
-                    fontSize = 16.sp,
-                    color = MukoTheme.colors.primary
-                ),
-                colors = OutlinedTextFieldDefaults.colors(
-                    focusedBorderColor = androidx.compose.ui.graphics.Color.Transparent,
-                    unfocusedBorderColor = androidx.compose.ui.graphics.Color.Transparent,
-                    focusedContainerColor = androidx.compose.ui.graphics.Color.Transparent,
-                    unfocusedContainerColor = androidx.compose.ui.graphics.Color.Transparent,
-                    cursorColor = MukoTheme.colors.primary
+            // ── Text area with Scrollbar ──
+            val scrollState = rememberScrollState()
+            val fontColor = if (MukoTheme.colors.isDark) Color.White else MukoTheme.colors.primary
+            
+            Box(modifier = Modifier.fillMaxSize()) {
+                OutlinedTextField(
+                    value = noteText,
+                    onValueChange = { noteText = it },
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(end = 16.dp) // padding for scrollbar
+                        .verticalScroll(scrollState)
+                        .padding(horizontal = 8.dp, vertical = 4.dp),
+                    textStyle = TextStyle(
+                        fontFamily = gloriaHallelujahFont(),
+                        fontSize = 16.sp,
+                        color = fontColor
+                    ),
+                    colors = OutlinedTextFieldDefaults.colors(
+                        focusedBorderColor = Color.Transparent,
+                        unfocusedBorderColor = Color.Transparent,
+                        focusedContainerColor = Color.Transparent,
+                        unfocusedContainerColor = Color.Transparent,
+                        cursorColor = fontColor
+                    )
                 )
-            )
+                
+                VerticalScrollbar(
+                    modifier = Modifier.align(Alignment.CenterEnd).fillMaxHeight(),
+                    adapter = rememberScrollbarAdapter(scrollState)
+                )
+            }
         }
     }
 }

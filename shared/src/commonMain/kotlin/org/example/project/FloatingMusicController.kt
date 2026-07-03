@@ -40,12 +40,14 @@ fun FloatingMusicController(
     ) {
         Spacer(modifier = Modifier.width(8.dp))
         
+        val contentColor = if (MukoTheme.colors.isDark) MukoTheme.colors.darkBackground else MukoTheme.colors.primary
+        
         Text(
             text = timeText,
             fontFamily = gloriaHallelujahFont(),
             fontSize = 18.sp,
             fontWeight = FontWeight.Bold,
-            color = MukoTheme.colors.primary,
+            color = contentColor,
             modifier = Modifier.padding(end = 8.dp)
         )
         
@@ -54,7 +56,7 @@ fun FloatingMusicController(
             modifier = Modifier
                 .size(48.dp)
                 .clip(CircleShape)
-                .background(MukoTheme.colors.primary)
+                .background(contentColor)
                 .clickable { onNavigateToTimer() },
             contentAlignment = Alignment.Center
         ) {

@@ -65,8 +65,8 @@ object Strings {
         // Credit
         "our_team" to ("OUR TEAM" to "TIM KAMI"),
         "special_thanks" to ("Special Thanks" to "Terima Kasih Khusus"),
-        "font_credit" to ("Font Style made    by    Kimberly Geswein" to "Font style dibuat    oleh    Kimberly Geswein"),
-        "bg_credit" to ("Textured Background made    by    Zolee" to "Latar Bertekstur aplikasi dibuat    oleh    Zolee"),
+        "font_credit" to ("Font style made by Kimberly Geswein" to "Font style dibuat oleh Kimberly Geswein"),
+        "bg_credit" to ("Textured Background made by Zolee" to "Latar Belakang bertekstur dibuat oleh Zolee"),
 
         // About & Guide
         "about_title" to ("About Muko" to "Tentang Muko"),

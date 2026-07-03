@@ -173,27 +173,15 @@ fun TimerPlayScreen(
 
                     Spacer(modifier = Modifier.width(16.dp))
 
-                    // Stop button (White with Green border)
-                    androidx.compose.material3.Button(
+                    // Stop button
+                    MukoSecondaryButton(
+                        text = "Stop",
                         onClick = {
                             timerState.stop()
                             onStop()
                         },
-                        colors = androidx.compose.material3.ButtonDefaults.buttonColors(
-                            containerColor = MukoTheme.colors.outlinedButtonBg,
-                            contentColor = MukoTheme.colors.outlinedButtonText
-                        ),
-                        shape = androidx.compose.foundation.shape.RoundedCornerShape(12.dp),
-                        border = BorderStroke(1.dp, MukoTheme.colors.outlinedButtonText),
-                        modifier = Modifier.width(140.dp).height(48.dp)
-                    ) {
-                        Text(
-                            text = "Stop",
-                            fontFamily = gloriaHallelujahFont(),
-                            fontSize = 18.sp,
-                            fontWeight = FontWeight.Normal
-                        )
-                    }
+                        modifier = Modifier.width(140.dp)
+                    )
                 }
             } else {
                 // Done button after timer finishes

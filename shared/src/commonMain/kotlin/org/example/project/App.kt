@@ -7,6 +7,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.foundation.layout.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.unit.dp
+import androidx.compose.foundation.gestures.detectDragGestures
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.unit.IntOffset
+import kotlin.math.roundToInt
 
 /**
  * Main App composable that manages navigation between screens.
@@ -25,6 +29,9 @@ fun App(
             }
             var currentScreen by remember { mutableStateOf(Screen.SPLASH) }
             val audioPlayer = remember { AudioPlayer() }
+            
+            var floatingOffsetX by remember { mutableStateOf(0f) }
+            var floatingOffsetY by remember { mutableStateOf(0f) }
             
             LaunchedEffect(pipReturnTrigger) {
                 if (pipReturnTrigger > 0 && currentScreen != Screen.SPLASH) {
@@ -74,35 +81,7 @@ fun App(
             AnimatedContent(
                 targetState = currentScreen,
                 transitionSpec = {
-                    when {
-                        // Splash -> MainMenu: fade
-                        targetState == Screen.MAIN_MENU && initialState == Screen.SPLASH -> {
-                            fadeIn(animationSpec = tween(600)) togetherWith
-                                    fadeOut(animationSpec = tween(600))
-                        }
-                        // Going deeper: slide left
-                        targetState.ordinal > initialState.ordinal -> {
-                            slideInHorizontally(
-                                initialOffsetX = { fullWidth -> fullWidth },
-                                animationSpec = tween(350)
-                            ) + fadeIn(tween(350)) togetherWith
-                                    slideOutHorizontally(
-                                        targetOffsetX = { fullWidth -> -fullWidth },
-                                        animationSpec = tween(350)
-                                    ) + fadeOut(tween(350))
-                        }
-                        // Going back: slide right
-                        else -> {
-                            slideInHorizontally(
-                                initialOffsetX = { fullWidth -> -fullWidth },
-                                animationSpec = tween(350)
-                            ) + fadeIn(tween(350)) togetherWith
-                                    slideOutHorizontally(
-                                        targetOffsetX = { fullWidth -> fullWidth },
-                                        animationSpec = tween(350)
-                                    ) + fadeOut(tween(350))
-                        }
-                    }
+                    fadeIn(animationSpec = tween(400)) togetherWith fadeOut(animationSpec = tween(400))
                 },
                 modifier = Modifier.fillMaxSize()
             ) { screen ->
@@ -194,7 +173,15 @@ fun App(
                     },
                     modifier = Modifier
                         .align(Alignment.CenterEnd)
+                        .offset { IntOffset(floatingOffsetX.roundToInt(), floatingOffsetY.roundToInt()) }
                         .padding(end = 24.dp)
+                        .pointerInput(Unit) {
+                            detectDragGestures { change, dragAmount ->
+                                change.consume()
+                                floatingOffsetX += dragAmount.x
+                                floatingOffsetY += dragAmount.y
+                            }
+                        }
                 )
             }
         }

@@ -66,12 +66,15 @@ fun UploadFileDialog(
             // Semi-transparent background
             Box(modifier = Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.3f)))
 
+            val surfaceColor = if (MukoTheme.colors.isDark) MukoTheme.colors.surface else Color.White
+            val textColor = if (MukoTheme.colors.isDark) Color.White else MukoTheme.colors.primary
+            
             // Dialog Content
             Box(
                 modifier = Modifier
                     .width(600.dp)
                     .clip(RoundedCornerShape(16.dp))
-                    .background(Color.White)
+                    .background(surfaceColor)
             ) {
                 Column(
                     modifier = Modifier.padding(24.dp),
@@ -83,7 +86,7 @@ fun UploadFileDialog(
                         fontFamily = gloriaHallelujahFont(),
                         fontSize = 24.sp,
                         fontWeight = FontWeight.Bold,
-                        color = MukoTheme.colors.primary,
+                        color = textColor,
                         modifier = Modifier.padding(bottom = 24.dp)
                     )
 
@@ -121,7 +124,7 @@ fun UploadFileDialog(
                                     text = fileName,
                                     fontFamily = gloriaHallelujahFont(),
                                     fontSize = 16.sp,
-                                    color = MukoTheme.colors.primary,
+                                    color = textColor,
                                     textAlign = TextAlign.Center,
                                     modifier = Modifier.padding(16.dp)
                                 )
@@ -179,23 +182,11 @@ fun UploadFileDialog(
                         Spacer(modifier = Modifier.width(32.dp))
 
                         // Cancel Button
-                        Button(
+                        MukoSecondaryButton(
+                            text = "Cancel",
                             onClick = onDismiss,
-                            colors = ButtonDefaults.buttonColors(
-                                containerColor = Color.White,
-                                contentColor = MukoTheme.colors.primary
-                            ),
-                            shape = RoundedCornerShape(12.dp),
-                            border = BorderStroke(1.dp, MukoTheme.colors.primary),
-                            modifier = Modifier.width(160.dp).height(48.dp)
-                        ) {
-                            Text(
-                                text = "Cancel",
-                                fontFamily = gloriaHallelujahFont(),
-                                fontSize = 18.sp,
-                                fontWeight = FontWeight.Bold
-                            )
-                        }
+                            modifier = Modifier.width(160.dp)
+                        )
                     }
                 }
             }

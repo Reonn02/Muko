@@ -4,6 +4,7 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.border
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -156,7 +157,7 @@ fun TimerSetupScreen(
 
                 Spacer(modifier = Modifier.width(16.dp))
 
-                MukoOutlinedButton(
+                MukoSecondaryButton(
                     text = Strings.get("edit", lang),
                     onClick = { showEditDialog = true },
                     modifier = Modifier.width(180.dp)
@@ -196,7 +197,7 @@ private fun TopBar(onBack: () -> Unit, lang: Language, onUploadClick: () -> Unit
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = 16.dp, vertical = 12.dp),
+            .padding(start = 16.dp, end = 24.dp, top = 12.dp, bottom = 12.dp),
         verticalAlignment = Alignment.Top
     ) {
         // Left – back button
@@ -215,9 +216,11 @@ private fun TopBar(onBack: () -> Unit, lang: Language, onUploadClick: () -> Unit
         TooltipBox(
             positionProvider = TooltipDefaults.rememberPlainTooltipPositionProvider(),
             tooltip = {
+                val isDark = MukoTheme.colors.isDark
                 PlainTooltip(
-                    containerColor = MukoTheme.colors.cardBackground,
-                    contentColor = MukoTheme.colors.primary
+                    containerColor = if (isDark) MidGray else MukoTheme.colors.cardBackground,
+                    contentColor = if (isDark) Color.White else MukoTheme.colors.primary,
+                    modifier = if (isDark) Modifier.border(1.dp, DarkGray, RoundedCornerShape(4.dp)) else Modifier
                 ) {
                     Text(
                         text = Strings.get("upload", lang),
@@ -386,10 +389,11 @@ private fun TimerPickerDialog(
     Dialog(onDismissRequest = onDismiss) {
         // Semi-transparent overlay is handled by Dialog's scrim
 
+        val surfaceColor = if (MukoTheme.colors.isDark) MukoTheme.colors.surface else Color.White
         Card(
             shape = RoundedCornerShape(16.dp),
             colors = CardDefaults.cardColors(
-                containerColor = White
+                containerColor = surfaceColor
             ),
             modifier = Modifier
                 .shadow(
@@ -409,8 +413,8 @@ private fun TimerPickerDialog(
                     // Hours column
                     TimePickerColumn(
                         value = tempHours,
-                        onIncrement = { if (tempHours < 23) tempHours++ },
-                        onDecrement = { if (tempHours > 0) tempHours-- }
+                        onIncrement = { tempHours = if (tempHours < 23) tempHours + 1 else 0 },
+                        onDecrement = { tempHours = if (tempHours > 0) tempHours - 1 else 23 }
                     )
 
                     // Colon separator
@@ -419,8 +423,8 @@ private fun TimerPickerDialog(
                     // Minutes column
                     TimePickerColumn(
                         value = tempMinutes,
-                        onIncrement = { if (tempMinutes < 59) tempMinutes++ },
-                        onDecrement = { if (tempMinutes > 0) tempMinutes-- }
+                        onIncrement = { tempMinutes = if (tempMinutes < 59) tempMinutes + 1 else 0 },
+                        onDecrement = { tempMinutes = if (tempMinutes > 0) tempMinutes - 1 else 59 }
                     )
 
                     // Colon separator
@@ -429,8 +433,8 @@ private fun TimerPickerDialog(
                     // Seconds column
                     TimePickerColumn(
                         value = tempSeconds,
-                        onIncrement = { if (tempSeconds < 59) tempSeconds++ },
-                        onDecrement = { if (tempSeconds > 0) tempSeconds-- }
+                        onIncrement = { tempSeconds = if (tempSeconds < 59) tempSeconds + 1 else 0 },
+                        onDecrement = { tempSeconds = if (tempSeconds > 0) tempSeconds - 1 else 59 }
                     )
                 }
 
@@ -449,7 +453,7 @@ private fun TimerPickerDialog(
 
                     Spacer(modifier = Modifier.width(12.dp))
 
-                    MukoOutlinedButton(
+                    MukoSecondaryButton(
                         text = Strings.get("cancel", lang),
                         onClick = onDismiss,
                         modifier = Modifier.width(120.dp)
@@ -485,13 +489,15 @@ private fun TimePickerColumn(
 
         Spacer(modifier = Modifier.height(8.dp))
 
+        val textColor = if (MukoTheme.colors.isDark) Color.White else MukoTheme.colors.primary
+        
         // Number display
         Text(
             text = String.format("%02d", value),
             fontSize = 48.sp,
             fontFamily = gloriaHallelujahFont(),
             fontWeight = FontWeight.Bold,
-            color = MukoTheme.colors.primary,
+            color = textColor,
             textAlign = TextAlign.Center
         )
 
@@ -514,12 +520,13 @@ private fun TimePickerColumn(
  */
 @Composable
 private fun ColonSeparator() {
+    val textColor = if (MukoTheme.colors.isDark) Color.White else MukoTheme.colors.primary
     Text(
         text = ":",
         fontSize = 48.sp,
         fontFamily = gloriaHallelujahFont(),
         fontWeight = FontWeight.Bold,
-        color = MukoTheme.colors.primary,
+        color = textColor,
         modifier = Modifier.padding(horizontal = 8.dp)
     )
 }

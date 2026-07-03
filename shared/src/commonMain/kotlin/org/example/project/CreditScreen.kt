@@ -222,42 +222,44 @@ private fun SpecialThanksCreditsPage(
                 .padding(16.dp)
         )
 
+        // Heading
+        Text(
+            text = Strings.get("special_thanks", language),
+            fontFamily = gloriaHallelujahFont(),
+            fontSize = 28.sp,
+            fontWeight = FontWeight.Bold,
+            color = if (MukoTheme.colors.isDark) Color.White else MukoTheme.colors.primary,
+            textAlign = TextAlign.Center,
+            modifier = Modifier
+                .align(Alignment.TopCenter)
+                .padding(top = 32.dp)
+        )
+
         // Main content – centered
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(horizontal = 48.dp),
+                .padding(horizontal = 48.dp)
+                .padding(top = 64.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center
         ) {
-            // Heading
-            Text(
-                text = Strings.get("special_thanks", language),
-                fontFamily = gloriaHallelujahFont(),
-                fontSize = 28.sp,
-                fontWeight = FontWeight.Bold,
-                color = if (MukoTheme.colors.isDark) Color.White else MukoTheme.colors.primary,
-                textAlign = TextAlign.Center
-            )
-
-            Spacer(modifier = Modifier.height(32.dp))
-
             // Font credit
             Text(
                 text = Strings.get("font_credit", language),
                 fontFamily = gloriaHallelujahFont(),
-                fontSize = 16.sp,
+                fontSize = 18.sp,
                 color = if (MukoTheme.colors.isDark) Color.White else MukoTheme.colors.primary,
                 textAlign = TextAlign.Center
             )
 
-            Spacer(modifier = Modifier.height(16.dp))
+            Spacer(modifier = Modifier.height(48.dp))
 
             // Background credit
             Text(
                 text = Strings.get("bg_credit", language),
                 fontFamily = gloriaHallelujahFont(),
-                fontSize = 16.sp,
+                fontSize = 18.sp,
                 color = if (MukoTheme.colors.isDark) Color.White else MukoTheme.colors.primary,
                 textAlign = TextAlign.Center
             )

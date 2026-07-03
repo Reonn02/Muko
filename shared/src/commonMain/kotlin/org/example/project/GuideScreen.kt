@@ -27,9 +27,12 @@ fun GuideDialog(
     )
 
     Dialog(onDismissRequest = onDismiss) {
+        val surfaceColor = if (MukoTheme.colors.isDark) MukoTheme.colors.surface else Color.White
+        val textColor = if (MukoTheme.colors.isDark) Color.White else MukoTheme.colors.primary
+
         Surface(
             shape = RoundedCornerShape(24.dp),
-            color = Color.White,
+            color = surfaceColor,
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(16.dp)
@@ -39,7 +42,7 @@ fun GuideDialog(
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
                 Column(
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier.wrapContentWidth(),
                     verticalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
                     steps.forEach { step ->
@@ -48,13 +51,13 @@ fun GuideDialog(
                                 text = "• ",
                                 fontFamily = gloriaHallelujahFont(),
                                 fontSize = 16.sp,
-                                color = MukoTheme.colors.primary,
+                                color = textColor,
                             )
                             Text(
                                 text = step,
                                 fontFamily = gloriaHallelujahFont(),
                                 fontSize = 16.sp,
-                                color = MukoTheme.colors.primary,
+                                color = textColor,
                                 lineHeight = 24.sp
                             )
                         }

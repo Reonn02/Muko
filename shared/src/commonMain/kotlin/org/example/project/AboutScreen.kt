@@ -24,9 +24,12 @@ fun AboutDialog(
     onDismiss: () -> Unit
 ) {
     Dialog(onDismissRequest = onDismiss) {
+        val surfaceColor = if (MukoTheme.colors.isDark) MukoTheme.colors.surface else Color.White
+        val textColor = if (MukoTheme.colors.isDark) Color.White else MukoTheme.colors.primary
+
         Surface(
             shape = RoundedCornerShape(24.dp),
-            color = Color.White,
+            color = surfaceColor,
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(16.dp)
@@ -47,7 +50,7 @@ fun AboutDialog(
                     text = Strings.get("about_desc", lang),
                     fontFamily = gloriaHallelujahFont(),
                     fontSize = 16.sp,
-                    color = MukoTheme.colors.primary,
+                    color = textColor,
                     textAlign = TextAlign.Center,
                     lineHeight = 24.sp
                 )

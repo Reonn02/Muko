@@ -83,6 +83,11 @@ fun MukoButton(
     val interactionSource = remember { MutableInteractionSource() }
     val isHovered by interactionSource.collectIsHoveredAsState()
 
+    val fontSize by animateFloatAsState(
+        targetValue = if (isHovered) 18f else 16f,
+        animationSpec = spring(dampingRatio = Spring.DampingRatioNoBouncy)
+    )
+
     Button(
         onClick = onClick,
         modifier = modifier
@@ -95,7 +100,7 @@ fun MukoButton(
         enabled = enabled,
         shape = RoundedCornerShape(12.dp),
         colors = ButtonDefaults.buttonColors(
-            containerColor = if (isHovered) containerColor.copy(alpha = 0.85f) else containerColor,
+            containerColor = containerColor,
             contentColor = contentColor,
             disabledContainerColor = containerColor.copy(alpha = 0.5f),
             disabledContentColor = contentColor.copy(alpha = 0.5f)
@@ -105,7 +110,7 @@ fun MukoButton(
     ) {
         Text(
             text = text,
-            fontSize = 16.sp,
+            fontSize = fontSize.sp,
             fontFamily = gloriaHallelujahFont(),
             fontWeight = FontWeight.Normal
         )
@@ -164,6 +169,51 @@ fun MukoOutlinedButton(
             fontSize = fontSize.sp,
             fontWeight = FontWeight.Normal,
             color = textColor
+        )
+    }
+}
+
+/**
+ * Secondary button with transparent background, white border/text in dark mode, and primary color border/text in light mode.
+ * Scales text on hover, used for Edit, Stop, Cancel.
+ */
+@Composable
+fun MukoSecondaryButton(
+    text: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val interactionSource = remember { MutableInteractionSource() }
+    val isHovered by interactionSource.collectIsHoveredAsState()
+
+    val fontSize by animateFloatAsState(
+        targetValue = if (isHovered) 16f else 14f,
+        animationSpec = spring(dampingRatio = Spring.DampingRatioNoBouncy)
+    )
+
+    val color = if (MukoTheme.colors.isDark) Color.White else MukoTheme.colors.primary
+
+    Box(
+        modifier = modifier
+            .height(48.dp)
+            .clip(RoundedCornerShape(12.dp))
+            .background(Color.Transparent)
+            .border(2.dp, color, RoundedCornerShape(12.dp))
+            .clickable(
+                interactionSource = interactionSource,
+                indication = null,
+                onClick = onClick
+            )
+            .hoverable(interactionSource = interactionSource)
+            .padding(horizontal = 24.dp, vertical = 8.dp),
+        contentAlignment = Alignment.Center
+    ) {
+        Text(
+            text = text,
+            fontFamily = gloriaHallelujahFont(),
+            fontSize = fontSize.sp,
+            fontWeight = FontWeight.Normal,
+            color = color
         )
     }
 }
